@@ -77,6 +77,32 @@ class UserController extends Controller
 
     }
 
+    public function update(Request $request, int $id)
+    {
+        $user = User::findOrFail($id);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:50'],
+            'email' => ['required', 'string'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048']
+        ]);
+
+        if ($request->hasFile('photo')) {
+            if ($user->profile_photo && Storage::disk('public')->exists($user->profile_photo)) {
+                Storage::disk('public')->delete($user->profile_photo);
+            }
+            $user->profile_photo = $request->file('photo')->store('photos', 'public');
+        }
+
+        $user->save();
+
+        return response()->json([
+            'user' => $user,
+            'photo' => $user->profile_photo ? Storage::url($user->profile_photo) : null,
+            'message' => 'usuário atualizado'
+        ]);
+    }
+
 
 
     public function logout(Request $request)

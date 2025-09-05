@@ -6,8 +6,14 @@ use Illuminate\Support\Facades\Route;
 Route::post('/login', [UserController::class, 'login']);
 Route::post('/signup', [UserController::class, 'store']);
 
+
 Route::middleware('auth:sanctum')->group(function () {
 
-    Route::post('/logout', [UserController::class, 'logout']);
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
 
+    Route::post('/user', [UserController::class, 'logout']);
+    Route::put('/user', [UserController::class, 'update']);
+    Route::delete('/user', [UserController::class, 'destroy']);
 });

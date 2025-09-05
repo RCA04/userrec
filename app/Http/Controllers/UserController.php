@@ -50,6 +50,32 @@ class UserController extends Controller
 
     }
 
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'user' => 'required|string',
+            'password' => 'required|string'
+        ]);
+
+        if (Auth::attempt($credentials)) {
+            $user = Auth::user();
+            $token = $user->createToken('auth_token')->plainTextToken;
+
+            return response()->json([
+                'user' => $user,
+                'token' => $token,
+                'message' => 'sucesso no login'
+            ]);
+        }
+
+        return response()->json([
+            'message' => 'Invalid credentials'
+        ], 401);
+
+    }
+
+
+
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();

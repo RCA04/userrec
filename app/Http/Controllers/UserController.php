@@ -103,7 +103,14 @@ class UserController extends Controller
         ]);
     }
 
+    public function destroy(Request $request)
+    {
+        $user = $request->user();
+        $user->tokens()->Delete();
+        $user->delete();
+        return response()->json(['message', 'Exitô ao deletar o usuário']);
 
+    }
 
     public function logout(Request $request)
     {

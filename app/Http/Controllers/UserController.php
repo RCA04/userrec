@@ -14,6 +14,11 @@ class UserController extends Controller
         return User::all();
     }
 
+    public function show(int $id)
+    {
+        return User::findOrFail($id);
+    }
+
 
     public function store(Request $request)
     {
@@ -38,8 +43,6 @@ class UserController extends Controller
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;
-
-
 
         return response()->json([
             'user' => $user,
@@ -75,15 +78,6 @@ class UserController extends Controller
     }
 
 
-
-    public function logout(Request $request)
-    {
-        $request->user()->currentAccessToken()->delete();
-
-        return response()->json([
-            'message' => 'Logout com sucessor'
-        ]);
-    }
 
 
 }

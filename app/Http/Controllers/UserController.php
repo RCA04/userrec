@@ -77,9 +77,9 @@ class UserController extends Controller
 
     }
 
-    public function update(Request $request, int $id)
+    public function update(Request $request)
     {
-        $user = User::findOrFail($id);
+        $user = $request->user();
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:50'],
@@ -94,6 +94,8 @@ class UserController extends Controller
             $user->profile_photo = $request->file('photo')->store('photos', 'public');
         }
 
+        $user->name = $data['name'];
+        $user->email = $data['email'];
         $user->save();
 
         return response()->json([

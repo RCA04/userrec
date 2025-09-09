@@ -57,12 +57,19 @@ class UserController extends Controller
     {
         $credentials = $request->validate([
             'user' => 'required|string',
-            'password' => 'required|string'
+            'password' => 'required|string',
+            'remember' => 'boolean'
         ]);
 
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
-            $token = $user->createToken('auth_token')->plainTextToken;
+
+            $expiration = $request->boolean('remember') ?
+                now()->addDays(30) : now()->addDay();
+
+            $token = $user->createToken('auth_token', ['*'], $expiration)->plainTextToken;
+
+
 
             return response()->json([
                 'user' => $user,

@@ -1,61 +1,208 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Backend - API Laravel com Sanctum
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 📋 Descrição
 
-## About Laravel
+API REST desenvolvida em Laravel 12 com Laravel Sanctum para autenticação, fornecendo endpoints completos para gerenciamento de usuários. O sistema inclui registro, login, autenticação por token, CRUD de usuários e sistema de "lembrar-me" com tokens de longa duração.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Funcionalidades
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Autenticação Robusta**
+  - Registro de usuários com validação
+  - Login com credenciais
+  - Autenticação por token (Laravel Sanctum)
+  - Sistema "Lembrar-me" (tokens de 30 dias vs 1 dia)
+  - Logout seguro com revogação de token
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Gerenciamento de Usuários**
+  - CRUD completo de usuários
+  - Upload de foto de perfil
+  - Validação de dados
+  - Exclusão segura de contas
 
-## Learning Laravel
+- **API RESTful**
+  - Endpoints padronizados
+  - Respostas JSON consistentes
+  - CORS configurado
+  - Middleware de autenticação
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🛠️ Tecnologias Utilizadas
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Laravel 12.0** - Framework PHP
+- **Laravel Sanctum 4.0** - Autenticação por API
+- **PHP 8.2+** - Linguagem de programação
+- **MySQL/SQLite** - Banco de dados
+- **Composer** - Gerenciador de dependências
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ⚙️ Instalação e Configuração
 
-## Laravel Sponsors
+### Pré-requisitos
+- PHP 8.2 ou superior
+- Composer
+- MySQL/SQLite
+- Extensões PHP: BCMath, Ctype, cURL, DOM, Fileinfo, JSON, Mbstring, OpenSSL, PCRE, PDO, Tokenizer, XML
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Passos para instalação
 
-### Premium Partners
+1. **Clone o repositório**
+   ```bash
+   git clone <url-do-repositorio>
+   cd newprojeto/userrec
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2. **Instale as dependências**
+   ```bash
+   composer install
+   ```
 
-## Contributing
+3. **Configure o ambiente**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. **Configure o banco de dados**
+   Edite o arquivo `.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=seu_banco
+   DB_USERNAME=seu_usuario
+   DB_PASSWORD=sua_senha
+   ```
 
-## Code of Conduct
+5. **Execute as migrações**
+   ```bash
+   php artisan migrate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. **Inicie o servidor**
+   ```bash
+   php artisan serve
+   ```
 
-## Security Vulnerabilities
+7. **Acesse a API**
+   Base URL: `http://localhost:8000`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 📡 Endpoints da API
 
-## License
+### Autenticação Pública
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+#### POST `/api/signup`
+Registra novo usuário
+```json
+{
+  "name": "João Silva",
+  "user": "joao123",
+  "email": "joao@email.com",
+  "password": "senha123",
+  "photo": "arquivo_imagem" // opcional
+}
+```
+
+#### POST `/api/login`
+Autentica usuário
+```json
+{
+  "user": "joao123",
+  "password": "senha123",
+  "remember": true // opcional
+}
+```
+
+### Rotas Protegidas (Requer token)
+
+#### GET `/api/user`
+Retorna dados do usuário autenticado
+
+#### PUT `/api/user`
+Atualiza dados do usuário
+
+#### DELETE `/api/user`
+Exclui conta do usuário
+
+#### POST `/api/user`
+Logout (revoga token atual)
+
+## 🔐 Sistema de Autenticação
+
+### Laravel Sanctum
+O projeto utiliza Laravel Sanctum para autenticação por token, oferecendo:
+- Tokens de API seguros
+- Controle de expiração
+- Revogação de tokens
+- Middleware de autenticação
+
+### Sistema "Lembrar-me"
+- **Com lembrar-me**: Token expira em 30 dias
+- **Sem lembrar-me**: Token expira em 1 dia
+
+## 🔒 Segurança
+
+### Validações Implementadas
+- **Registro**: Nome obrigatório, email único, usuário único, senha mínima 8 caracteres
+- **Login**: Credenciais obrigatórias
+- **Atualização**: Nome obrigatório, email válido
+- **Upload**: Apenas imagens (jpg, jpeg, png, webp), máximo 2MB
+
+### Middleware de Segurança
+- `auth:sanctum` - Proteção de rotas
+- CORS configurado para frontend
+
+## 🚀 Deploy
+
+### Produção
+1. Configure variáveis de ambiente
+2. Execute `composer install --optimize-autoloader --no-dev`
+3. Execute `php artisan config:cache`
+4. Execute `php artisan route:cache`
+5. Configure servidor web (Apache/Nginx)
+
+### Variáveis de Ambiente Importantes
+```env
+APP_ENV=production
+APP_DEBUG=false
+DB_CONNECTION=mysql
+SANCTUM_STATEFUL_DOMAINS=seu-dominio.com
+```
+
+## 🐛 Solução de Problemas
+
+### Erro de Token
+- Verifique se o token está sendo enviado no header `Authorization`
+- Confirme se o token não expirou
+- Verifique configuração do Sanctum
+
+### Erro de CORS
+- Verifique configuração em `config/cors.php`
+- Confirme domínios permitidos
+
+### Erro de Upload
+- Verifique permissões do diretório `storage`
+- Execute `php artisan storage:link`
+
+## 📝 Próximas Funcionalidades
+
+- [ ] Rate limiting por IP
+- [ ] Logs de auditoria
+- [ ] Notificações por email
+- [ ] Sistema de roles e permissões
+- [ ] API de recuperação de senha
+- [ ] Documentação com Swagger/OpenAPI
+- [ ] Testes automatizados
+
+## 👥 Contribuição
+
+1. Fork o projeto
+2. Crie uma branch para sua feature
+3. Commit suas mudanças
+4. Push para a branch
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT.
+
+---
+
+**Desenvolvido com ❤️ usando Laravel e Sanctum**
